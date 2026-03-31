@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* Brand typography: DM Sans (body), Montserrat Medium / SemiBold / Bold (headings & display) */
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+  Style guide (web approximations from pt scale):
+  Display 48–64pt | H1 28–36pt | H2 → 48px (3rem) at lg+ | H3 16–18pt
+  Body large 14–16pt | Body 12–13pt | Caption 10–11pt | Overline 9–10pt CAPS
+  Use data-h2-size="small" on h2 when it must not use the section scale (footer wordmark, legal subheads, etc.).
+*/
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  /* Site-wide section H2: Montserrat bold; 48px fixed on desktop (lg+). Opt out: data-h2-size="small" */
+  h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h2:not([data-h2-size="small"]) {
+    line-height: 1.2;
+    font-size: 1.5rem; /* 24px */
+  }
+
+  @media (min-width: 640px) {
+    h2:not([data-h2-size="small"]) {
+      font-size: 1.875rem; /* 30px */
+    }
+  }
+
+  @media (min-width: 768px) {
+    h2:not([data-h2-size="small"]) {
+      font-size: 2.25rem; /* 36px */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    h2:not([data-h2-size="small"]) {
+      font-size: 3rem !important; /* 48px — desktop section H2 */
+      line-height: 1.15 !important;
+    }
+  }
+
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+}
+
+/* How CarCred Works — The Flow: Swiper equal-height slides */
+.flow-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+.flow-swiper .swiper-slide {
+  height: auto;
+  box-sizing: border-box;
+}
+
+/* Why Choose CarCred — orbiting partner logos */
+@keyframes why-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes why-orbit-counter {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes why-orbit-counter-rev {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.why-orbit-ring {
+  transform-origin: 50% 50%;
+  animation-name: why-orbit-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.why-orbit-ring--rev {
+  animation-direction: reverse;
+}
+
+.why-orbit-arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: center;
+}
+
+.why-orbit-counter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation-name: why-orbit-counter;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.why-orbit-counter--rev {
+  animation-name: why-orbit-counter-rev;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-orbit-ring,
+  .why-orbit-counter,
+  .why-orbit-counter--rev {
+    animation: none !important;
+  }
+
+  .why-orbit-counter,
+  .why-orbit-counter--rev {
+    transform: translate(-50%, -50%);
+  }
+}
