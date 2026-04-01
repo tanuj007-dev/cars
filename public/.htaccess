@@ -1,15 +1,16 @@
-# Hostinger / Apache — React (Vite) SPA
-# Deploy everything inside `dist/` to public_html (not the project root).
+# Hostinger / Apache / LiteSpeed — Vite + React SPA
+#
+# DEPLOY: Run `npm run build`, then upload EVERYTHING inside the `dist/` folder
+# into your site root (public_html, or the subdomain folder Hostinger shows as root).
+# Do NOT upload the Git repo root — there must be an index.html in that folder.
+#
+# If you still see 403: in File Manager set folders to 755 and files to 644.
 
-DirectoryIndex index.html
+DirectoryIndex index.html index.htm
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
-
-  RewriteRule ^index\.html$ - [L]
-
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule ^ index.html [L]
 </IfModule>
