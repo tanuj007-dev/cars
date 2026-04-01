@@ -2,9 +2,9 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Zap, TrendingUp, BarChart3, Workflow } from "lucide-react";
 
-import bgShowroom from "../arab-guy-sales-assistant-giding-young-family-by-ca-2026-03-24-02-18-33-utc.webp";
+import languageCodeImage from "../language_code_switch.jpg.webp";
 
-const iconCls = "w-6 h-6 text-[#26B29A]";
+const iconCls = "w-5 h-5 text-[#26B29A]";
 
 const WhySection = () => {
   const data = [
@@ -34,115 +34,120 @@ const WhySection = () => {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.15,
+        staggerChildren: 0.08,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { y: 40, opacity: 0 },
+    hidden: { y: 24, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
-      transition: { duration: 0.5, ease: "easeOut" },
+      transition: { duration: 0.45, ease: "easeOut" },
     },
   };
 
   return (
     <section
       id="who-we-are"
-      className="relative overflow-hidden py-24 px-6 md:px-16 scroll-mt-24"
+      className="relative overflow-hidden py-20 px-5 sm:px-8 md:px-12 lg:px-16 scroll-mt-24"
     >
-      
-      {/* Background photo */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${bgShowroom})` }}
-        role="presentation"
-      />
-
-      {/* ✅ OPACITY OVERLAY (ONLY FOR BG) */}
-      <div className="absolute inset-0 bg-[#111111]/60" />
-
-      {/* ✅ OPTIONAL SOFT GRADIENT LIGHT EFFECT */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-teal-300/20 blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-300/20 blur-[120px]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0c0f14] via-[#111827] to-[#0c0f14]" />
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute top-[-10%] left-[-10%] h-[35%] w-[35%] rounded-full bg-teal-400/15 blur-[100px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] h-[35%] w-[35%] rounded-full bg-emerald-400/10 blur-[100px]" />
       </div>
 
-      {/* ✅ CONTENT */}
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* HEADER */}
-        <div className="text-center mb-20">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-teal-400 font-bold tracking-widest uppercase text-sm"
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14 xl:gap-16">
+          {/* LEFT — image height defines row; column stretches to match right if needed */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex min-h-0 lg:h-full"
           >
-            The CarCred Advantage
-          </motion.span>
+            <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.5)] ring-1 ring-white/5 lg:rounded-3xl">
+              <img
+                src={languageCodeImage}
+                alt="CarCred language and code flexibility for dealership teams"
+                className="h-auto w-full max-h-[22rem] object-cover object-center sm:max-h-[26rem] lg:h-full lg:min-h-0 lg:max-h-none"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="mt-4 mb-6 text-white"
-          >
-            Why Choose{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-400">
-              CarCred?
-            </span>
-          </motion.h2>
+          {/* RIGHT — same column height as image on lg; cards fill remaining space */}
+          <div className="flex min-h-0 min-w-0 flex-col lg:h-full">
+            <div className="shrink-0">
+              <motion.span
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-xs font-bold uppercase tracking-widest text-teal-400 sm:text-sm"
+              >
+                The CarCred Advantage
+              </motion.span>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed"
-          >
-            Empowering dealerships with high-velocity financing tools and data-driven insights.
-          </motion.p>
-        </div>
+              <motion.h2
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.05 }}
+                className="mt-3 text-2xl font-bold leading-tight text-white sm:text-3xl md:text-[2rem] lg:text-[2.25rem]"
+              >
+                Why Choose{" "}
+                <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">
+                  CarCred?
+                </span>
+              </motion.h2>
 
-        {/* CARDS */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          {data.map((item, i) => (
+              <motion.p
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="mt-4 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base"
+              >
+                Empowering dealerships with high-velocity financing tools and data-driven insights.
+              </motion.p>
+            </div>
+
             <motion.div
-              key={i}
-              variants={itemVariants}
-              whileHover={{ scale: 1.05, y: -8 }}
-              className="relative group bg-white/90 backdrop-blur-md border border-white/20 p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-20px" }}
+              className="mt-8 grid min-h-0 flex-1 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 lg:mt-6 lg:h-full lg:grid-rows-2 lg:gap-4"
             >
-              
-              {/* HOVER GRADIENT — teal only */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-[0.08] transition bg-gradient-to-br from-teal-400 to-emerald-500" />
+              {data.map((item, i) => (
+                <motion.div
+                  key={i}
+                  variants={itemVariants}
+                  whileHover={{ scale: 1.015, y: -2 }}
+                  className="group relative flex h-full min-h-[11rem] flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/92 p-5 shadow-md backdrop-blur-md transition-all duration-300 hover:border-teal-300/40 hover:shadow-lg sm:min-h-[12rem] lg:min-h-0 lg:p-6"
+                >
+                  <div className="absolute inset-0 opacity-0 transition group-hover:opacity-[0.07] bg-gradient-to-br from-teal-400 to-emerald-500" />
 
-              {/* ICON — teal green on light teal surface */}
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 bg-teal-50/95 border border-teal-200/80 shadow-md shadow-teal-900/5 group-hover:rotate-[360deg] transition-transform duration-700">
-                {item.icon}
-              </div>
+                  <div className="relative flex min-h-0 flex-1 flex-col">
+                    <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-teal-200/90 bg-teal-50 shadow-sm transition group-hover:rotate-6">
+                      {item.icon}
+                    </div>
+                    <h3 className="text-base font-bold leading-snug text-[#111] transition group-hover:text-teal-700 md:text-lg">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{item.desc}</p>
+                  </div>
 
-              {/* TITLE */}
-              <h3 className="font-bold text-xl text-[#111] mb-3 group-hover:text-teal-600 transition">
-                {item.title}
-              </h3>
-
-              {/* DESC */}
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {item.desc}
-              </p>
-
-              {/* BOTTOM BAR */}
-              <div className="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-transparent via-teal-500 to-transparent w-full scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center" />
+                  <div className="absolute bottom-0 left-0 h-0.5 w-full origin-center scale-x-0 bg-gradient-to-r from-transparent via-teal-500 to-transparent transition-transform duration-300 group-hover:scale-x-100" />
+                </motion.div>
+              ))}
             </motion.div>
-          ))}
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

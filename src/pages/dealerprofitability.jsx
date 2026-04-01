@@ -17,7 +17,7 @@ const DealerProfitabilityPage = () => {
  
         <DealerFinanceComparisonSection />
         <ImpactSection />
-        <ClosingCTA />
+     
         
 
 

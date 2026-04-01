@@ -9,9 +9,10 @@ import ProfitSection from "./assets/component/profit-section";
 import ResultsSection from "./assets/component/resultsection";
 import TrustSection from "./assets/component/trust-section";
 import WhySection from "./assets/component/whycarcred";
+import LinkedInPostsSection from "./assets/component/linkedin-posts-section";
 import Testimonials from "./assets/component/testimonial";
 // import FAQ from "./assets/component/faq";
-import CTASection from "./assets/component/cta-section";
+ 
 
 import Footer from "./assets/component/footer";
 
@@ -36,10 +37,11 @@ function HomePage() {
       <ResultsSection />
       <TrustSection />
       <WhySection />
+      <LinkedInPostsSection />
       <Testimonials />
       {/* <FAQ /> */}
 
-      <CTASection />
+      
     </>
   );
 }

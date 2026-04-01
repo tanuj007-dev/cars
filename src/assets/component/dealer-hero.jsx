@@ -1,8 +1,8 @@
-import React, { useRef, useLayoutEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-import heroDealerImage from "../saleswoman-using-tablet-and-working-at-car-dealers-2026-01-09-11-30-39-utc.webp";
+import dealerHeroVisual from "../99f8ee88593ccc859cb231c69b56790a.png";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -22,47 +22,33 @@ const itemVariants = {
 };
 
 const DealerHero = () => {
-  const leftRef = useRef(null);
-  const [leftColumnHeight, setLeftColumnHeight] = useState(null);
-
-  useLayoutEffect(() => {
-    const left = leftRef.current;
-    if (!left) return;
-
-    const mq = window.matchMedia("(min-width: 1024px)");
-
-    const update = () => {
-      if (!mq.matches) {
-        setLeftColumnHeight(null);
-        return;
-      }
-      setLeftColumnHeight(Math.round(left.getBoundingClientRect().height));
-    };
-
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(left);
-    mq.addEventListener("change", update);
-    window.addEventListener("resize", update);
-    return () => {
-      ro.disconnect();
-      mq.removeEventListener("change", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
   return (
-    <section className="relative overflow-hidden bg-white pt-28 pb-14 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:items-start lg:gap-14 lg:px-12 xl:gap-16">
-        {/* LEFT — copy (height drives image column on lg) */}
+    <section className="relative overflow-hidden bg-linear-to-b from-[#eef8f5] via-white to-white pt-28 pb-16 md:pt-32 md:pb-20 lg:pt-36 lg:pb-28">
+      {/* Soft brand wash + depth */}
+      <div
+        className="pointer-events-none absolute -right-32 -top-40 h-112 w-md rounded-full bg-[#26b29a]/12 blur-3xl md:h-144 md:w-xl"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#000F40]/6 blur-3xl"
+        aria-hidden
+      />
+
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-12 xl:gap-16">
+        {/* LEFT — copy */}
         <motion.div
-          ref={leftRef}
-          className="text-left min-w-0"
+          className="min-w-0 text-left"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
         >
+          <motion.p
+            variants={itemVariants}
+            className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#26b29a] sm:text-sm"
+          >
+            For dealerships
+          </motion.p>
           <motion.h1
             variants={itemVariants}
             className="font-heading text-3xl font-bold leading-[1.12] tracking-tight text-[#000F40] sm:text-4xl md:text-[2.35rem] lg:text-[2.65rem] xl:text-5xl"
@@ -83,30 +69,40 @@ const DealerHero = () => {
           <motion.div variants={itemVariants} className="mt-8 md:mt-10">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center rounded-lg bg-[#26B29A] px-8 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-[#219a85] hover:shadow-lg active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#26B29A] focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center rounded-xl bg-[#26B29A] px-8 py-3.5 text-base font-bold text-white shadow-[0_12px_32px_-12px_rgba(38,178,154,0.55)] transition hover:bg-[#219a85] hover:shadow-[0_16px_40px_-12px_rgba(38,178,154,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#26B29A] focus-visible:ring-offset-2"
             >
               Get Dealer Demo
             </Link>
           </motion.div>
         </motion.div>
 
-        {/* RIGHT — full-bleed image; height tracks left column on lg */}
+        {/* RIGHT — hero artwork (landscape composite) */}
         <motion.div
-          className="relative w-full overflow-hidden rounded-2xl shadow-[0_24px_56px_-24px_rgba(0,15,64,0.2)] ring-1 ring-slate-200/50 lg:rounded-3xl h-[min(52vh,26rem)] sm:h-[min(58vh,28rem)] lg:h-auto lg:max-h-none"
-          style={leftColumnHeight != null ? { height: leftColumnHeight } : undefined}
-          initial={{ opacity: 0, x: 36 }}
+          className="flex w-full min-w-0 justify-center lg:justify-end"
+          initial={{ opacity: 0, x: 28 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img
-            src={heroDealerImage}
-            alt="Sales professional using a tablet on the dealership floor — faster workflows and margin focus"
-            className="h-full w-full object-cover object-center"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
+          <div className="relative w-full max-w-[520px] lg:max-w-none lg:w-full">
+            {/* Gradient frame + glow */}
+            <div
+              className="absolute -inset-px rounded-[1.35rem] bg-linear-to-br from-[#26b29a]/35 via-cyan-400/20 to-[#000F40]/25 opacity-80 blur-sm sm:rounded-3xl"
+              aria-hidden
+            />
+            <div className="relative aspect-video overflow-hidden rounded-[1.25rem] bg-[#050a14] shadow-[0_28px_80px_-24px_rgba(0,15,64,0.45),0_0_0_1px_rgba(255,255,255,0.08)_inset] ring-1 ring-black/10 sm:rounded-3xl">
+              <img
+                src={dealerHeroVisual}
+                alt="CarCred — capture every finance opportunity in the showroom: holographic funnel with rupee coins, zero leakage, and CAPTURE control in a modern dealership setting."
+                className="h-full w-full object-contain object-center"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+            </div>
+            {/* Caption tie-in (optional context; avoids competing with baked headline in image) */}
+            
+          </div>
         </motion.div>
       </div>
     </section>

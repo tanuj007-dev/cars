@@ -25,10 +25,13 @@ const AnimatedNumber = ({ value }) => {
 
 const ResultsSection = () => {
   const stats = [
-    { value: "₹12L+", label: "Average Deal Size" },
-    { value: "30%", label: "Faster Approvals" },
-    { value: "2x", label: "Higher Conversion" },
-    { value: "500+", label: "Dealer Network" },
+    { value: "₹2,000 Cr+", label: "Loans Processed" },
+    { value: "350+", label: "Dealerships Live" },
+    { value: "30+", label: "Lending Partners" },
+    { value: "3 hrs", label: "Avg. Approval TAT" },
+    { value: "85%", label: "Approval Success Rate" },
+    { value: "100%", label: "Dealer Retention" },
+
   ];
 
   return (
@@ -47,7 +50,7 @@ const ResultsSection = () => {
           Real Results That <span className="text-[#26B29A]">Drive Growth</span>
         </motion.h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
           {stats.map((item, i) => (
             <motion.div
               key={i}
@@ -64,7 +67,7 @@ const ResultsSection = () => {
                 <AnimatedNumber value={item.value} />
               </h3>
               
-              <p className="text-gray-500 font-semibold uppercase tracking-wide text-xs">
+              <p className="text-gray-700 font-black uppercase tracking-wide text-[16px]">
                 {item.label}
               </p>
               

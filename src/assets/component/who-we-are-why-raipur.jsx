@@ -8,8 +8,7 @@ const easeOut = [0.22, 1, 0.36, 1];
 const copy = {
   kicker: "Why Raipur",
   heading: "Most fintech founders discover problems. We inherited ours.",
-  body:
-    "Years on dealer floors. Watching the same thing happen over and over — customer walks in wanting a car, dealer calls six banks, wait stretches to days, customer stops picking up. Finance income gone. No one to blame because there was simply no system. That experience is the entire reason CarCred exists.",
+  
 };
 
 const containerVariants = {
@@ -111,7 +110,7 @@ export default function WhoWeAreWhyRaipur() {
                 variants={itemVariants}
                 className="mt-5 text-right text-base leading-relaxed text-white/88 sm:mt-6 sm:text-lg sm:leading-relaxed md:text-[1.0625rem] md:leading-[1.75]"
               >
-                {copy.body}
+                
               </motion.p>
             </motion.div>
           </div>

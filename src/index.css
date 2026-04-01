@@ -14,12 +14,17 @@
   Use data-h2-size="small" on h2 when it must not use the section scale (footer wordmark, legal subheads, etc.).
 */
 @layer base {
+  /* WebKit / Chromium / Safari / iOS — global rendering */
   html {
     font-family: var(--font-sans);
     font-size: 16px;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    min-height: 100%;
+    min-height: -webkit-fill-available;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -31,6 +36,17 @@
   body {
     font-family: var(--font-sans);
     font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgb(38 178 154 / 0.15);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-tap-highlight-color: inherit;
   }
 
   h1 {
@@ -60,6 +76,18 @@
     h2:not([data-h2-size="small"]) {
       font-size: 2.25rem; /* 36px */
     }
+  }
+
+  @media (max-width: 767px) {
+    .sr-cstm-head {
+      width: 100%;
+  }
+  
+  .sr-cstm-dev {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+  }
   }
 
   @media (min-width: 1024px) {

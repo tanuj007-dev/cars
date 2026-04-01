@@ -12,7 +12,7 @@ export default function HowCarCredWorksPage() {
       <HowCarCredWorksHero />
       <HowCarCredTheFlow />
       <HowCarCredThreePillars />
-      <ClosingCTA />
+       
     </>
   );
 }

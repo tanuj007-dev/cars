@@ -105,12 +105,8 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="mx-auto mt-12 max-w-7xl flex flex-col gap-4 border-t border-gray-200 pt-6 text-center text-xs text-gray-500 sm:mt-14 sm:text-sm md:flex-row md:items-center md:justify-between md:text-left">
-        <p>© 2026 Synergenius Growth Pvt. Ltd. All rights reserved.</p>
-        <p>
-          Designed by{" "}
-          <span className="font-medium text-[#26B29A]">Rock Paper Scissors Studio</span>
-        </p>
+      <div className="mx-auto mt-12 max-w-7xl flex flex-col gap-4 border-t border-gray-200 pt-6 text-center text-xs text-gray-500 sm:mt-14 sm:text-sm md:flex-row md:items-center justify-center">
+        <p>© 2026  Baba Basukinath Retailing Private Limited. All rights reserved.</p>
       </div>
     </footer>
   );

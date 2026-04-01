@@ -4,15 +4,12 @@ import { Target, Rocket, Lightbulb } from "lucide-react";
 
 const easeOut = [0.22, 1, 0.36, 1];
 
-/** CarCred palette: gradient start/end, deep teal, teal tint, near black, ink, white */
+/** CarCred palette: gradient start/end, deep teal, ink */
 const BRAND = {
   gradientStart: "#26b29a",
   gradientEnd: "#32ae7a",
   deepTeal: "#1a9080",
-  tealTint: "#aad8cc",
-  nearBlack: "#111111",
   ink: "#2a2a2b",
-  white: "#ffffff",
 };
 
 const THEME = {
@@ -21,13 +18,11 @@ const THEME = {
     "linear-gradient(155deg, #e8f6f3 0%, #c5e8df 42%, #8fd4c4 78%, #5ecfb8 100%)",
   /** Fallback / legacy flat tone */
   sectionBg: "#f4f9f8",
-  /** Dark elevated cards */
-  cardBg: BRAND.nearBlack,
-  cardBorder: "rgba(255, 255, 255, 0.12)",
+  /** Light glass cards — icon ring + icon fill */
   cardIconRing: BRAND.gradientStart,
-  cardIconColor: BRAND.tealTint,
-  cardTitle: BRAND.white,
-  cardBody: "rgba(255, 255, 255, 0.78)",
+  cardIconColor: BRAND.deepTeal,
+  cardTitle: BRAND.ink,
+  cardBody: "rgba(42, 42, 43, 0.82)",
   sectionHeading: BRAND.ink,
 };
 
@@ -94,18 +89,14 @@ export default function WhoWeAreMissionInfographic() {
             return (
               <motion.article
                 key={card.key}
-                className="flex flex-col rounded-2xl border-2 px-5 pb-7 pt-8 text-center shadow-md sm:px-6 sm:pb-8 sm:pt-9 md:min-h-[19rem] md:shadow-sm lg:min-h-80 lg:px-7"
-                style={{
-                  borderColor: THEME.cardBorder,
-                  backgroundColor: THEME.cardBg,
-                }}
+                className="flex flex-col rounded-2xl border border-white/70 bg-white/75 px-5 pb-7 pt-8 text-center shadow-[0_16px_40px_-18px_rgba(26,144,128,0.18)] backdrop-blur-xl backdrop-saturate-150 ring-1 ring-inset ring-black/4 transition-[border-color,box-shadow,background-color] duration-300 hover:border-white hover:bg-white/90 hover:shadow-[0_20px_48px_-16px_rgba(26,144,128,0.22)] sm:px-6 sm:pb-8 sm:pt-9 md:min-h-76 lg:min-h-80 lg:px-7"
                 initial={cardHidden}
                 whileInView={cardVisible}
                 viewport={{ once: true, margin: "-40px", amount: 0.2 }}
                 transition={{ duration: 0.6, ease: easeOut, delay: index * 0.08 }}
               >
                 <div
-                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 sm:h-16 sm:w-16"
+                  className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 bg-white/90 shadow-sm backdrop-blur-sm sm:h-16 sm:w-16"
                   style={{ borderColor: THEME.cardIconRing, color: THEME.cardIconColor }}
                 >
                   <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.5} aria-hidden />
